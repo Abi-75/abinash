@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(#ffe6ec, #fff);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.box {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+
+
+
+
+
+.bold-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: #000;
+    margin: 15px 0;;
+    color: #444;
+    margin-bottom: 15px;
+}
+h3 {
+ font-size: 22px;
+    font-weight: 900;
+    color: #d6336c;
+    margin: 15px 0;
+}
+
+
+/* ❤️ proposal line */
+
+/* buttons */
+button {
+    padding: 10px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.yes {
+    background: #ff4d79;
+    color: white;
+    font-size: 18px;
+}
+
+.no {
+    background: #ddd;
+}
+
+/* message */
+#message {
+    margin-top: 15px;
+    font-size: 17px;
+    color: #333;
+}
+
+/* 💕 floating hearts */
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp 3.5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* 💗 outside floating quotes */
+.outside-quote {
+    position: absolute;
+    font-size: 22px;
+    color: #ff4d79;
+    font-weight: 700;
+    opacity: 0.95;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Outside words -->
+<div class="outside-quote" style="top: 8%; left: 10%;">Jenisha 💕</div>
+<div class="outside-quote" style="top: 20%; right: 8%;">I love you ❤️</div>
+<div class="outside-quote" style="bottom: 25%; left: 1%;">I miss you 🫶</div>
+<div class="outside-quote" style="bottom: 8%; right: 10%;">Always 🤍</div>
+<div class="outside-quote" style="bottom: 9%; right:20%;">everything <3 </div>
+<div class="outside-quote" style="top:15%; left: 15%;">  will you be  my forever?❤️</div>
+<div class="outside-quote" style="top:15%;right: 15%;">  You’re special to me—never forget that.</div>
+<div class="outside-quote" style="bottom: 18%; left:10%;">“You matter to me. A lot.</div>
+
+
+
+
+<div class="box">
+
+    <div class="poem">
+        Jenisha,<br>
+
+        We may fight, we may fall,<br>
+        but we will always fix it together. 🤍<br><br>
+
+        Every day with you has been full of love and care,<br>
+        and I truly can’t imagine my life without you.<br>
+        You mean more to me than you know 🫶💗<br>
+  </div>
+
+    <div class="bold-text">
+        On this Propose Day, I just want to ask…
+    </div>
+    <h3>Will you be my Valentine? ❤️</h3>
+
+    <button class="yes" id="yesBtn" onclick="yesClick()">Yes 💕</button>
+    <button class="no" onclick="noClick()">No 🙈</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+let noTexts = [
+   " Heyyy 😅 that button is shy!",
+    "Are you sure? 🥺",
+    "Think again Jenisha 💗",
+    "My heart says YES 😌",
+    "Don’t break my heart 💔"
+];
+let noIndex = 0;
+let yesSize = 18;
+
+function yesClick() {
+    document.getElementById("message").innerHTML =
+    "<b>I love you Mayaa ❤️</b><br>Happy Propose Day 💐";
+
+    let emojis = ["❤️","💖","💕","💗","🫶","❤️","💖","💕","💗","🫶","❤️","💖","💕","💗","🫶"];
+    let start = Date.now();
+    let duration = 6000;
+
+    let interval = setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3500);
+
+        if (Date.now() - start > duration) clearInterval(interval);
+    }, 120);
+}
+
+function noClick() {
+    document.getElementById("message").innerHTML = noTexts[noIndex];
+    noIndex = (noIndex + 1) % noTexts.length;
+
+    // YES button grows 😄
+    yesSize += 4;
+    document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+}
+</script>
+
+</body>
+</html>
